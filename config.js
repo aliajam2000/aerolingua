@@ -1,3 +1,2 @@
-// Only public identifiers. Never put passwords, API secrets or private links here.
-const GA_ID = "";
-const FEEDBACK_URL = ""; // optional public Google Forms responder link
+const GA_ID = "G-G6ZLN4TB1W";
+const FEEDBACK_URL = "";
