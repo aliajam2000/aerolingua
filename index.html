@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AeroLingua • Night Approach</title>
+<style>
+@font-face{font-family:v;src:url(fa.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#071321;color:#f7fbff;font:17px/1.55 v,Arial,sans-serif;--mint:#68f2cf;--gold:#ffca76}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+header{display:flex;direction:ltr;align-items:center;justify-content:space-between;margin:auto;width:min(92%,980px);font:bold 19px Arial;padding-top:max(18px,env(safe-area-inset-top));text-shadow:0 2px 6px #000}
+header b{display:flex;align-items:center;gap:6px;letter-spacing:-.7px}
+header span{font:600 13px monospace;letter-spacing:1px;color:var(--gold)}
+svg{vertical-align:middle}
+.sky{height:clamp(195px,40svh,530px);position:relative;z-index:-1}
+.sky:before{content:'';position:absolute;inset:0 0 -12%;background:linear-gradient(#04112be0,transparent 34%,transparent 55%,#071321 98%),url(night.png) center 52%/cover;z-index:-1;transition:transform 1s}
+.track{width:min(86%,540px);margin:auto;position:absolute;bottom:7px;left:0;right:0;height:3px;background:#ffffff42;border-radius:4px;direction:ltr}
+#bar{height:100%;background:var(--mint);position:relative;transition:width .6s;box-shadow:0 0 10px #6fffd999}
+#bar svg{position:absolute;right:-12px;top:-11px;color:var(--mint);filter:drop-shadow(0 1px 5px #071321)}
+section{width:min(90%,540px);margin:auto;display:flex;flex-direction:column;text-align:center;padding:22px 0 max(22px,env(safe-area-inset-bottom));gap:14px}
+#tag{color:var(--gold);font-size:15px}
+h1{font:bold clamp(28px,6vw,42px)/1.28 Arial,v;letter-spacing:-.5px;margin:0;text-wrap:balance}
+h1.small{font:600 clamp(21px,4.8vw,27px)/1.45 Arial,v;letter-spacing:0}
+#sub{color:#c3d6ea;font-size:18px;text-wrap:balance}
+#sub:empty,#tools:empty,#msg:empty{display:none}
+#box{display:grid;gap:10px;margin-top:8px}
+button,input{color:inherit;background:#13273d;border:1px solid #33506a;border-radius:15px;min-height:54px;padding:10px 14px;font:600 17px v,Arial,sans-serif;touch-action:manipulation;cursor:pointer;transition:background .16s,transform .15s}
+button:active{transform:scale(.97)}
+@media(hover:hover){button:hover{border-color:var(--mint)}}
+button:focus-visible{outline:2px solid white}
+button:disabled{opacity:.42}
+.go{background:var(--mint);color:#062538;border:0;box-shadow:0 4px 20px #44efc819}
+#tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+#tools button{min-height:44px;background:transparent;color:var(--mint);font-size:15px;border-radius:30px}
+#tools svg{margin-left:7px}
+#msg{color:var(--mint)}
+#msg.err{color:#ffb798}
+.bank{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;direction:ltr}
+.bank button{min-width:48px;min-height:48px;font:600 18px monospace;border-radius:11px}
+.output{direction:ltr;font:600 21px monospace;letter-spacing:1px;overflow-wrap:anywhere;color:var(--mint);min-height:38px;border-bottom:1px dashed #6c849b}
+em{font-style:normal;color:var(--mint)}
+#box .undo{background:none;border:none;color:#b6cadd;font-size:14px;min-height:44px}
+#box .opt{display:flex;align-items:center;text-align:start;gap:14px}
+.opt:before{content:attr(data-key);font:13px monospace;border:1px solid #52687d;padding:5px 8px;color:#b6cadd;border-radius:7px}
+@media(min-width:850px){.sky:before{background-size:100% 100%,auto 128%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,black 24% 76%,transparent)}.sky{background:linear-gradient(#132741, #071321)}}
+@media(max-height:740px){.sky{height:31svh}section{gap:9px;padding:14px 0}button{min-height:48px}#sub{font-size:16px}}
+@media(max-height:480px){.sky{height:150px}}
+@media(prefers-reduced-motion:no-preference){section{animation:appear .24s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(7px)}}}
+main:has(.bank) .sky{height:30svh}@media(max-height:680px){main:has(.bank) .sky{height:20svh}section{gap:7px}#box{gap:7px;margin-top:3px}.bank button{padding:7px;min-width:44px;min-height:44px}.output{min-height:30px;font-size:18px}main:has(.opt) .sky{height:24svh}h1.small{font-size:19px}}
+label,.poll{font-size:14px;line-height:1.75;color:#c3d6ea}
+label{cursor:pointer;text-align:right}label input{min-height:0;width:18px;height:18px;vertical-align:middle;accent-color:var(--mint)}
+.poll{border-top:1px solid #33506a;padding-top:10px}.poll button{font-size:14px;min-height:44px;margin:6px 3px;padding:7px 10px}
+main:has(label) .sky,main:has(.poll) .sky{height:clamp(125px,26svh,360px)}
+</style>
+<main><div class="sky"><header><b><svg width="29" height="26" viewBox="0 0 30 26" fill="#68f2cf"><path d="M1 24 16 1h5L9 24zm13 0 7-13 8 13h-7l-2-4-2 4z"/></svg>AeroLingua</b><span id="counter"></span></header>
+<div class="track"><div id="bar"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2 5l4 5h4L6 1h3l7 9h5q5 2 0 4h-5l-7 9H6l4-9H6l-4 5H0l2-7-2-7z"/></svg></div></div></div>
+<section><div id="tag"></div><h1 dir="auto"></h1><div id="sub" dir="auto"></div><div id="tools"></div><div id="msg" role="status"></div><div id="box"></div></section></main>
+<script src="words.js"></script><script src="config.js"></script><script src="beta.js"></script><script src="play.js"></script></html>
