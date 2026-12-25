@@ -6,14 +6,15 @@ let state={n:0,weak:[],score:0},queue,group,total,done,combo,miss,q,w,token=0
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
 const fa=n=>n.toLocaleString('fa-IR')
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+let baseScore=0, correct=0,reviewMode=false
 function button(label,fn,cls='',host=box){
- const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;b.dir='auto';host.append(b);return b
+ const b=document.createElement('button');b.textContent=label;b.className=cls;const view=token;b.onclick=()=>{if(token===view&&!b.disabled)fn()};b.dir='auto';host.append(b);return b
 }
 function page(tag,title,sub=''){
- token++;window.speechSynthesis?.cancel()
+ $('#tag').style.color='';token++;window.speechSynthesis?.cancel()
  $('#tag').textContent=tag
  $('h1').textContent=title;$('h1').className=title.length>16?'small':''
- $('#sub').textContent=sub;$('#msg').textContent='';$('#msg').className=''
+ $('#sub').dir='auto';$('#sub').textContent=sub;$('#msg').textContent='';$('#msg').className=''
  tools.replaceChildren();box.replaceChildren()
  $('#counter').textContent='AL '+String(Math.min(20,state.n+1)).padStart(2,'0')+'   /   '+state.score+' XP'
  $('#bar').style.width=100*done/total+'%'
@@ -35,7 +36,7 @@ function audio(label,text,fallback){
 function launch(){
  if(state.n>=20){total=done=1;return end()}
  group=deck.slice(state.n*3,state.n*3+3)
- done=combo=miss=0
+ reviewMode=false;baseScore=state.score;correct=0;done=combo=miss=0
  queue=group.map((x,i)=>({id:x.id,type:'learn',i}))
  const add=(i,type)=>queue.push({id:group[i].id,type})
  add(0,'gap');add(2,'listen');add(1,'gap')
@@ -56,7 +57,7 @@ function next(){
   box.append(ex)
   button(q.i===2?'شروع چالش':'واژه بعدی',()=>{done++;next()},'go');return
  }
- const title=q.old?'مرور پرواز قبلی':q.retry?'فرصت دوباره':''
+ const title=q.practice?'تمرین بدون امتیاز':q.old?'مرور پرواز قبلی':q.retry?'فرصت دوباره':''
  if(q.type==='build'){
   page(title||'واژه رو با تکه‌ها بساز',w.fa,title?'تکه‌ها رو به ترتیب لمس کن':'')
   return build()
@@ -64,7 +65,7 @@ function next(){
  const gap=w.ex.replace(w.en.toLowerCase(),'_____')
  if(q.type==='gap'){
   page(title||'پیام رو کامل کن',gap)
-  button('راهنما',()=>{$('#sub').textContent=w.fa;q.help=true;tools.replaceChildren()},'',tools)
+  button('راهنما (۵ امتیاز)',()=>{$('#sub').textContent=w.fa;q.help=true;tools.replaceChildren()},'',tools)
  }else{
   page(title||'پیام رادیویی','کدوم معنی رو شنیدی؟')
   const fallback=()=>{tools.replaceChildren();$('h1').textContent=w.en;$('#tag').textContent='معنی رو انتخاب کن'}
@@ -73,7 +74,7 @@ function next(){
  }
  const pool=deck.slice(Math.floor(deck.indexOf(w)/3)*3,Math.floor(deck.indexOf(w)/3)*3+3)
  shuffle(pool).forEach((x,i)=>{
-  let b=button(q.type==='gap'?x.en:x.fa,()=>answer(x===w,x),'opt')
+  let b=button(q.type==='gap'?x.en:x.fa,()=>answer(x.id),'opt')
   b.dataset.key='ABC'[i]
  })
 }
@@ -96,11 +97,18 @@ function build(){
   const b=button(s,()=>{used.push(b);render()},'',bank)
  }
  const undo=button('پاک کردن آخرین تکه',()=>{used.pop();render()},'undo')
- const check=button('بررسی',()=>answer(used.map(b=>b.textContent).join('')===clean),'go')
- button('حرف اول',()=>{q.help=true;$('#msg').textContent=clean[0].toUpperCase();tools.replaceChildren()},'',tools)
+ const check=button('بررسی',()=>answer(used.map(b=>b.textContent).join('')),'go')
+ button(reviewMode?'حرف اول':'حرف اول (۵ امتیاز)',()=>{q.help=true;$('#msg').textContent=clean[0].toUpperCase();tools.replaceChildren()},'',tools)
  render()
 }
-function answer(ok,wrong){
+function answer(value){
+ if(q.answered||q.type==='learn')return
+ const spelling=q.type==='build'
+ const expected=w.en.toLowerCase().replace(/[^a-z]/g,'')
+ if(spelling?(typeof value!=='string'||value.length!==expected.length):!words[value])return
+ q.answered=true
+ const ok=spelling?value===expected:value===q.id
+ const chosen=spelling?value:(q.type==='listen'?words[value].fa:words[value].en)
  if(!started){
   started=true;eventLog('first_answer')
   try{
@@ -111,10 +119,10 @@ function answer(ok,wrong){
  }
  if(state.n===1)eventLogOnce()
 
- const gain=ok?(q.help||q.retry?5:10):0
+ const gain=ok&&!reviewMode&&!q.practice?(q.help||q.retry?5:10):0
  state.score+=gain;done++
  if(ok){
-  combo++
+  correct++;combo++
   if(q.old&&!q.help)state.weak=state.weak.filter(id=>id!==w.id)
  }else{
   combo=0;miss++
@@ -123,18 +131,31 @@ function answer(ok,wrong){
    const retry={id:w.id,type:q.type==='build'?'gap':'build',retry:true,old:q.old}
    if(queue.length<2){
     let other=group.find(x=>x!==w&&x.id!==queue[0]?.id)
-    queue.push({id:other.id,type:'listen',retry:true});total++
+    queue.push({id:other.id,type:'listen',retry:true,practice:true});total++
    }
    let pos=Math.min(2,queue.length)
    if(queue[pos-1].id===w.id)pos--
    queue.splice(pos,0,retry);total++
   }
  }
- page(ok?(combo>=3?fa(combo)+' پاسخ درست پیاپی':'پاسخ درست')+'  •  +'+gain+' XP':'پاسخ درست این بود',w.en,w.fa)
- $('#msg').textContent=wrong&&!ok?wrong.en+' = '+wrong.fa:w.ex
+ const note=reviewMode||q.practice?'تمرین بدون امتیاز':q.help?'با راهنما':q.retry?'فرصت دوباره':''
+ page((ok?'✓ درست زدی':'✕ اشتباه زدی')+'  •  '+(gain?'+'+fa(gain):'۰')+' امتیاز'+(note?'  •  '+note:''),w.en,w.fa)
+ $('#tag').style.color=ok?'#68f2cf':'#ff967f'
+ if(!ok){
+  $('h1').textContent='پاسخ صحیح'
+  $('h1').className='small'
+  $('#sub').textContent=w.en+' — '+w.fa
+  $('#sub').dir='ltr'
+  $('#msg').textContent='جواب تو — '+chosen
+ }else{
+  $('#msg').textContent=combo>=3?fa(combo)+' پاسخ درست پیاپی — '+w.ex:w.ex
+ }
  $('#msg').dir='auto';$('#msg').className=ok?'':'err'
  audio('شنیدن جمله',w.ex)
- button(queue.length?'ادامه':'فرود',next,'go')
+ button(queue.length?'ادامه':reviewMode?'پایان مرور':'فرود',next,'go')
+}
+function summary(){
+ return fa(correct)+' درست، '+fa(miss)+' غلط  •  '+fa(state.score-baseScore)+' امتیاز این دور'
 }
 function finish(){
  if(state.n<20){
@@ -143,8 +164,8 @@ function finish(){
   if(state.n===19)eventLog('all_done')
  }
  state.n=Math.min(20,state.n+1);save()
- if(state.n===20)return end()
- page('فرود موفق','پرواز '+fa(state.n)+' تمام شد',miss?fa(miss)+' اشتباه در این پرواز':'پرواز بدون خطا')
+ if(state.n===20){end();$('#msg').textContent=summary();return}
+ page(miss?'گزارش پرواز':'پرواز بدون خطا','پرواز '+fa(state.n)+' تمام شد',summary())
  $('#msg').textContent=group.map(x=>x.en).join('  ·  ')
  $('#msg').dir='ltr'
  $('#counter').textContent='AL '+String(state.n).padStart(2,'0')+'   /   '+state.score+' XP'
@@ -154,7 +175,7 @@ function finish(){
 function end(){
  page('۲۰ پرواز  •  ۶۰ واژه','مسیر کامل شد',state.weak.length?fa(state.weak.length)+' واژه برای مرور داری':'همه پروازها رو پشت سر گذاشتی')
  if(state.weak.length)button('مرور واژه‌های دشوار',()=>{
- group=state.weak.map(id=>words[id]);queue=group.map(x=>({id:x.id,type:'build',old:true,retry:true}))
+ reviewMode=true;correct=0;baseScore=state.score;group=state.weak.map(id=>words[id]);queue=group.map(x=>({id:x.id,type:'build',old:true,retry:true}))
  total=queue.length;done=miss=combo=0;next()
  },'go')
  button('شروع دوباره',()=>{state={n:0,weak:[],score:0};save();launch()})

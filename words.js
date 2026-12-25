@@ -16,14 +16,14 @@ Taxiway|مسیر خزش هواپیما|A blue light marks the edge of the ~.|O82
 Helipad|محل نشست و برخاست بالگرد|A helicopter landed on the hospital ~.|18
 Passenger stairs|پلکان مسافران|The passengers walked down the ~.|5
 Crew|خدمه|The cabin ~ welcomed us.|16
-Board|سوار شدن|Passengers can now ~ the plane.|109
-Disembark|پیاده شدن|We waited for everyone to ~.|109
+Board|سوار شدن|Before departure, passengers can ~ the plane at Gate 2.|109
+Disembark|پیاده شدن|After landing, passengers began to ~ and enter the terminal.|109
 Aisle|راهروی بین صندلی‌ها|A cart blocked the ~.|79
 Overhead locker|محفظه بار بالای صندلی|My bag is in the ~.|65
 Life jacket|جلیقه نجات|There is a yellow ~ under the seat.|64
-Wing|بال|Ice formed on the left ~.|O3
+Wing|بال|Ice formed along the leading edge of the left ~ next to the aileron.|O3
 Fuselage|بدنه اصلی هواپیما|The windows run along the ~.|O3
-Engine|موتور|The right ~ is running.|17
+Engine|موتور|The right ~ is running and producing thrust.|17
 Propeller|ملخ|The ~ has three blades.|183
 Landing gear|ارابه فرود|The ~ is still down.|147
 Windshield|شیشه جلوی کابین|Rain covered the ~.|71
@@ -38,22 +38,22 @@ Roll|غلتش حول محور طولی|The wings tilt during a ~.|93
 Yaw|چرخش دماغه به چپ یا راست|The nose swung sideways in a sudden ~.|94
 Rudder|سکان عمودی متحرک|The ~ controls yaw.|94
 Elevator|سکان افقی متحرک|The ~ controls pitch.|O96
-Aileron|شهپر|The left ~ moved up as the right one moved down.|O10
+Aileron|شهپر|The left ~ moved up as the right one moved down to roll the plane.|O10
 Lift|نیروی برا|The wing generates ~.|O72
 Weight|نیروی وزن|The aircraft’s ~ acts vertically downward.|O4
 Thrust|نیروی رانش|The engines produce forward ~.|O5
-Drag|نیروی پسا|An extended landing gear increases ~.|O5
+Drag|نیروی پسا|Extending the landing gear increases ~.|O5
 Angle of attack|زاویه حمله|The angle between the chord line and the relative airflow is the ~.|O53
 Stall|واماندگی آیرودینامیکی|Exceeding the critical angle of attack can cause a ~.|O145
-Take-off roll|حرکت شتاب‌دار روی باند برای برخاست|The aircraft accelerated during its ~.|24
-Climb|اوج‌گیری|We began our ~ above the clouds.|O368
+Take-off roll|حرکت شتاب‌دار روی باند برای برخاست|The aircraft accelerated along the runway during its ~.|24
+Climb|اوج‌گیری|We began our ~ from 3,000 to 6,000 feet.|O368
 Level off|وارد پرواز در ارتفاع ثابت شدن|We watched the aircraft ~ after its climb.|180
-Descent|کاهش ارتفاع|The aircraft began its ~ toward the airport.|O370
+Descent|کاهش ارتفاع|With the engines still providing thrust, the aircraft began its ~ toward a lower altitude.|O370
 Glide|پرواز سُرشی بدون رانش|The aircraft continued in a steady ~ with the engine off.|O371
-Landing roll|حرکت روی باند پس از تماس با زمین|The aircraft slowed during its ~.|24
+Landing roll|حرکت روی باند پس از تماس با زمین|The aircraft slowed on the runway during its ~ after touchdown.|24
 Dense fog|مه غلیظ|The tower disappeared in ~.|170
-Crosswind|باد جانبی|A strong ~ blew across the runway.|167
-Gust|تندباد لحظه‌ای|A sudden ~ shook the windsock.|O11
+Crosswind|باد جانبی|A steady ~ blew at right angles to the runway.|167
+Gust|تندباد لحظه‌ای|A brief, sudden increase in wind speed is called a ~.|O11
 Turbulence|تلاطم هوا|We felt bumps during the ~.|O90
 Lightning|آذرخش|A flash of ~ lit up the clouds.|162
 Hail|تگرگ|Small balls of ice fell as ~.|188
